@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Between Two Time Zones — For My Wife, Before 2027</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans & Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Cinzel"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                    },
+                    colors: {
+                        midnight: '#0B0714',
+                        velvet: '#170C26',
+                        plum: '#2A143D',
+                        lilac: '#C8A6F5',
+                        lavender: '#9B72CF',
+                        rose: '#E8A5C4',
+                        gold: '#E6C682',
+                        champagne: '#F5E4B8',
+                        ivory: '#F7F2FA',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --------------------------------------------------------------------------
+           1. Animated Velvet Plum, Midnight Indigo & Champagne Aurora Background
+           -------------------------------------------------------------------------- */
+        :root {
+            --bg-deep: #0B0714;
+            --glass-bg: rgba(29, 14, 46, 0.56);
+            --glass-border: rgba(230, 198, 130, 0.24);
+        }
+
+        html, body {
+            background-color: var(--bg-deep);
+            color: #F4EDF8;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .aurora-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 15%, rgba(111, 52, 168, 0.34) 0%, transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(230, 198, 130, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 50% 80%, rgba(155, 114, 207, 0.26) 0%, transparent 50%),
+                linear-gradient(160deg, #090512 0%, #160A26 42%, #1E0E30 72%, #0C0618 100%);
+        }
+
+        .aurora-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.45;
+            mix-blend-mode: screen;
+            animation: driftAurora 22s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 55vw;
+            height: 55vw;
+            top: -15%;
+            left: -10%;
+            background: radial-gradient(circle, rgba(155, 114, 207, 0.55) 0%, rgba(76, 29, 117, 0.1) 70%);
+            animation-duration: 24s;
+        }
+        .orb-2 {
+            width: 48vw;
+            height: 48vw;
+            top: 30%;
+            right: -12%;
+            background: radial-gradient(circle, rgba(230, 198, 130, 0.35) 0%, rgba(145, 76, 138, 0.12) 70%);
+            animation-duration: 28s;
+            animation-delay: -6s;
+        }
+        .orb-3 {
+            width: 50vw;
+            height: 50vw;
+            bottom: -18%;
+            left: 20%;
+            background: radial-gradient(circle, rgba(200, 166, 245, 0.38) 0%, rgba(42, 20, 61, 0.1) 70%);
+            animation-duration: 26s;
+            animation-delay: -10s;
+        }
+
+        @keyframes driftAurora {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(4vw, 3vh) scale(1.08); }
+            100% { transform: translate(-3vw, -4vh) scale(0.96); }
+        }
+
+        /* --------------------------------------------------------------------------
+           2. Ambient Canvases (Constellations/Petals & Fireworks)
+           -------------------------------------------------------------------------- */
+        #ambient-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        #lantern-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 55;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* --------------------------------------------------------------------------
+           3. Opening Curtain Hero Transition
+           -------------------------------------------------------------------------- */
+        #hero-curtain {
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s;
+        }
+        #hero-curtain.curtain-open {
+            opacity: 0;
+            transform: scale(1.06);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Pulsing Golden-Purple Hero CTA */
+        .cta-glow {
+            background: linear-gradient(135deg, #E6C682 0%, #C8A6F5 55%, #9B72CF 100%);
+            background-size: 200% 200%;
+            animation: shimmerGradient 5s ease infinite, pulseGlow 2.8s ease-in-out infinite;
+            color: #140921;
+        }
+        @keyframes shimmerGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 22px rgba(230, 198, 130, 0.38), 0 0 44px rgba(155, 114, 207, 0.28); }
+            50% { box-shadow: 0 0 34px rgba(230, 198, 130, 0.62), 0 0 65px rgba(200, 166, 245, 0.42); }
+        }
+
+        /* --------------------------------------------------------------------------
+           4. Glassmorphic Cards with Golden/Lavender Hairline Borders & Shimmer
+           -------------------------------------------------------------------------- */
+        .glass-card {
+            position: relative;
+            background: linear-gradient(155deg, rgba(35, 17, 56, 0.66) 0%, rgba(19, 10, 32, 0.72) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(230, 198, 130, 0.26);
+            box-shadow:
+                0 25px 60px rgba(4, 1, 10, 0.55),
+                inset 0 1px 0 rgba(245, 228, 184, 0.22),
+                inset 0 0 35px rgba(155, 114, 207, 0.08);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(230, 198, 130, 0.48);
+            box-shadow:
+                0 30px 70px rgba(4, 1, 10, 0.68),
+                0 0 32px rgba(155, 114, 207, 0.16),
+                inset 0 1px 0 rgba(245, 228, 184, 0.34);
+        }
+
+        /* Subtle light shimmer sweep */
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent 0%, rgba(245, 228, 184, 0.06) 50%, transparent 100%);
+            transform: skewX(-18deg);
+            transition: left 0.9s ease;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+        .glass-card:hover::before {
+            left: 160%;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px) scale(0.985);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Vertical Glowing Constellation Timeline Line */
+        .timeline-line {
+            background: linear-gradient(180deg,
+                rgba(230, 198, 130, 0) 0%,
+                rgba(230, 198, 130, 0.65) 8%,
+                rgba(200, 166, 245, 0.65) 50%,
+                rgba(230, 198, 130, 0.7) 92%,
+                rgba(230, 198, 130, 0) 100%);
+            box-shadow: 0 0 16px rgba(200, 166, 245, 0.4);
+        }
+
+        /* Animated Equalizer Bars for Magkabilang Mundo */
+        .eq-bar {
+            width: 4px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #E6C682 0%, #C8A6F5 60%, #9B72CF 100%);
+            animation: eqPulse 1.2s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(1) { height: 14px; animation-delay: 0.0s; }
+        .eq-bar:nth-child(2) { height: 26px; animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { height: 18px; animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { height: 30px; animation-delay: 0.1s; }
+        .eq-bar:nth-child(5) { height: 20px; animation-delay: 0.35s; }
+        .eq-bar:nth-child(6) { height: 12px; animation-delay: 0.5s; }
+        .eq-bar:nth-child(7) { height: 24px; animation-delay: 0.15s; }
+        @keyframes eqPulse {
+            0%, 100% { transform: scaleY(0.42); opacity: 0.65; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+
+        /* Soft Candle / Heart Glow for Chapter II */
+        .candle-glow {
+            animation: candleFlicker 3.2s ease-in-out infinite;
+        }
+        @keyframes candleFlicker {
+            0%, 100% { opacity: 0.78; transform: scale(1); filter: drop-shadow(0 0 10px rgba(230, 198, 130, 0.55)); }
+            50% { opacity: 1; transform: scale(1.06); filter: drop-shadow(0 0 20px rgba(232, 165, 196, 0.75)); }
+        }
+
+        /* Letter Prose Styling */
+        .letter-prose p {
+            margin-bottom: 1.15rem;
+            line-height: 1.9;
+            color: rgba(244, 237, 248, 0.92);
+            font-size: 0.97rem;
+            font-weight: 300;
+        }
+        @media (min-width: 640px) {
+            .letter-prose p {
+                font-size: 1.03rem;
+            }
+        }
+        .letter-prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Wish Lantern Floating Animation */
+        .wish-lantern {
+            position: absolute;
+            bottom: -140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: floatLantern linear forwards;
+            will-change: transform, opacity;
+        }
+        @keyframes floatLantern {
+            0% {
+                transform: translateY(0) translateX(0) rotate(-2deg) scale(0.92);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            50% {
+                transform: translateY(-58vh) translateX(26px) rotate(2.5deg) scale(1);
+                opacity: 0.98;
+            }
+            90% { opacity: 0.85; }
+            100% {
+                transform: translateY(-122vh) translateX(-18px) rotate(-1.5deg) scale(0.86);
+                opacity: 0;
+            }
+        }
+
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F8ECCB 0%, #E6C682 45%, #D7B4F3 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0B0714; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #9B72CF, #E6C682); border-radius: 9999px; }
+
+        /* Floating Navigation Pill */
+        .nav-pill-menu {
+            opacity: 0;
+            transform: translateY(-8px) scale(0.96);
+            pointer-events: none;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-pill-menu.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Midnight Badge Reveal */
+        .midnight-badge {
+            opacity: 0;
+            transform: translateY(12px) scale(0.94);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .midnight-badge.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body class="selection:bg-lavender/40 selection:text-champagne">
+
+    <!-- Layered Drifting Aurora Background -->
+    <div class="aurora-bg" aria-hidden="true">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+    </div>
+
+    <!-- Ambient Canvas: Twinkling Constellations, Purple Tulip Petals & Golden Stardust -->
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Wish Lanterns Layer -->
+    <div id="lantern-layer" aria-hidden="true"></div>
+
+    <!-- Fireworks & Sparkles Canvas -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Top-Right Control Bar -->
+    <div id="floating-controls" class="fixed top-4 right-4 z-50 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-700">
+        <!-- Chapter Jump Pill Menu -->
+        <div class="relative">
+            <button id="chapter-menu-btn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-velvet/80 hover:bg-plum/90 border border-gold/30 text-champagne text-xs font-medium backdrop-blur-md shadow-lg transition-all cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-lilac" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h16" />
+                </svg>
+                <span class="hidden sm:inline">Chapters</span>
+            </button>
+            <div id="chapter-menu" class="nav-pill-menu absolute right-0 mt-2 w-56 rounded-2xl bg-velvet/95 border border-gold/30 backdrop-blur-xl shadow-2xl p-2 flex flex-col gap-1">
+                <a href="#chapter-1" class="chapter-link px-3 py-2 rounded-xl text-xs text-ivory/90 hover:bg-lavender/20 hover:text-gold transition-colors">I. From July Until Now</a>
+                <a href="#chapter-2" class="chapter-link px-3 py-2 rounded-xl text-xs text-ivory/90 hover:bg-lavender/20 hover:text-gold transition-colors">II. My One Wish This Year</a>
+                <a href="#chapter-3" class="chapter-link px-3 py-2 rounded-xl text-xs text-ivory/90 hover:bg-lavender/20 hover:text-gold transition-colors">III. Magkabilang Mundo</a>
+                <a href="#chapter-4" class="chapter-link px-3 py-2 rounded-xl text-xs text-ivory/90 hover:bg-lavender/20 hover:text-gold transition-colors">IV. When the Clock Strikes 12</a>
+                <a href="#chapter-5" class="chapter-link px-3 py-2 rounded-xl text-xs text-ivory/90 hover:bg-lavender/20 hover:text-gold transition-colors">V. I'm Sorry, and Thank You</a>
+                <a href="#finale" class="chapter-link px-3 py-2 rounded-xl text-xs text-gold hover:bg-gold/15 transition-colors border-t border-gold/15 mt-1 pt-2">✦ Wish Lantern &amp; 2027</a>
+            </div>
+        </div>
+
+        <!-- Quick Lanterns / Fireworks Button -->
+        <button id="top-fx-btn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-velvet/80 hover:bg-plum/90 border border-lilac/35 text-lilac text-xs font-medium backdrop-blur-md shadow-lg transition-all cursor-pointer" title="Release Lantern & Sparkles">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+            <span class="hidden sm:inline">Lanterns / Fireworks</span>
+        </button>
+    </div>
+
+    <!-- ==========================================================================
+         1. CINEMATIC OPENING CURTAIN / HERO SCREEN
+         ========================================================================== -->
+    <section id="hero-curtain" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-5 py-10 text-center bg-midnight/75 backdrop-blur-md">
+        <!-- Decorative Corner SVG Purple Tulips -->
+        <svg class="absolute bottom-0 left-0 w-36 sm:w-56 opacity-40 pointer-events-none" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M88 260 C84 205, 76 160, 66 118" stroke="#C8A6F5" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M82 218 C48 190, 30 152, 28 118 C54 138, 72 172, 82 218Z" fill="#9B72CF" fill-opacity="0.22" stroke="#C8A6F5" stroke-width="1"/>
+            <path d="M66 118 C46 108, 38 86, 46 62 C57 72, 62 82, 66 92 C70 82, 75 72, 86 62 C94 86, 86 108, 66 118Z" fill="#C8A6F5" fill-opacity="0.34" stroke="#E6C682" stroke-width="1"/>
+            <path d="M66 118 C56 96, 58 74, 66 52 C74 74, 76 96, 66 118Z" fill="#9B72CF" fill-opacity="0.4" stroke="#E6C682" stroke-width="1"/>
+            <path d="M132 260 C134 218, 148 178, 156 142" stroke="#C8A6F5" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M156 142 C142 134, 138 118, 144 102 C151 108, 154 116, 156 124 C158 116, 161 108, 168 102 C174 118, 170 134, 156 142Z" fill="#E8A5C4" fill-opacity="0.28" stroke="#E6C682" stroke-width="0.9"/>
+        </svg>
+        <svg class="absolute bottom-0 right-0 w-36 sm:w-56 opacity-40 pointer-events-none scale-x-[-1]" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M88 260 C84 205, 76 160, 66 118" stroke="#C8A6F5" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M82 218 C48 190, 30 152, 28 118 C54 138, 72 172, 82 218Z" fill="#9B72CF" fill-opacity="0.22" stroke="#C8A6F5" stroke-width="1"/>
+            <path d="M66 118 C46 108, 38 86, 46 62 C57 72, 62 82, 66 92 C70 82, 75 72, 86 62 C94 86, 86 108, 66 118Z" fill="#C8A6F5" fill-opacity="0.34" stroke="#E6C682" stroke-width="1"/>
+            <path d="M66 118 C56 96, 58 74, 66 52 C74 74, 76 96, 66 118Z" fill="#9B72CF" fill-opacity="0.4" stroke="#E6C682" stroke-width="1"/>
+            <path d="M132 260 C134 218, 148 178, 156 142" stroke="#C8A6F5" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M156 142 C142 134, 138 118, 144 102 C151 108, 154 116, 156 124 C158 116, 161 108, 168 102 C174 118, 170 134, 156 142Z" fill="#E8A5C4" fill-opacity="0.28" stroke="#E6C682" stroke-width="0.9"/>
+        </svg>
+
+        <!-- Glowing Ambient Dual Time-Zone Live Badge -->
+        <div class="mb-8 inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-5 px-5 py-3 rounded-full bg-velvet/80 border border-gold/30 backdrop-blur-xl shadow-[0_0_30px_rgba(155,114,207,0.22)]">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <span class="text-[11px] uppercase tracking-[0.16em] text-ivory/75">Philippines <span class="text-gold/80">(My Side)</span></span>
+                <span id="clock-ph" class="font-display text-sm font-semibold text-champagne tracking-wider tabular-nums">--:--:--</span>
+            </div>
+            <span class="hidden sm:inline text-gold/40">✦</span>
+            <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-lilac animate-pulse"></span>
+                <span class="text-[11px] uppercase tracking-[0.16em] text-ivory/75">Your Side <span class="text-lilac">(−7 Hours)</span></span>
+                <span id="clock-estelle" class="font-display text-sm font-semibold text-lilac tracking-wider tabular-nums">--:--:--</span>
+            </div>
+        </div>
+
+        <!-- Subtle Eyebrow -->
+        <p class="font-sans uppercase text-[11px] sm:text-xs tracking-[0.32em] text-lilac/85 mb-4">
+            Between Two Time Zones
+        </p>
+
+        <!-- Hero Title -->
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-medium tracking-wide text-gold-gradient leading-tight max-w-4xl mb-4 drop-shadow-[0_4px_24px_rgba(230,198,130,0.22)]">
+            For My Wife,<br class="sm:hidden"> Before 2027
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="font-serif italic text-xl sm:text-2xl md:text-3xl text-ivory/85 tracking-wide mb-10">
+            July 22, 2026 &mdash; Forever
+        </p>
+
+        <!-- Enter Button -->
+        <button id="enter-btn" type="button" class="cta-glow inline-flex items-center gap-3 px-8 sm:px-10 py-4 rounded-full font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95">
+            <span>Enter Our 2026 Story</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+        </button>
+
+        <p class="mt-7 text-[11px] text-ivory/50 tracking-[0.2em] uppercase">
+            For Estelle &middot; With all my love, Stephanie
+        </p>
+    </section>
+
+    <!-- ==========================================================================
+         2. MAIN INTERACTIVE STORY TIMELINE
+         ========================================================================== -->
+    <main id="story-main" class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-28">
+
+        <!-- Intro Header inside Journey -->
+        <header class="text-center mb-16 sm:mb-24 reveal">
+            <p class="uppercase text-[11px] tracking-[0.3em] text-gold/80 mb-3">A New Year&rsquo;s Keepsake &middot; 2026 &rarr; 2027</p>
+            <h2 class="font-display text-3xl sm:text-5xl text-gold-gradient mb-3">Between Two Time Zones</h2>
+            <p class="font-serif italic text-lg sm:text-xl text-lilac/85">Five chapters from July until midnight</p>
+            <div class="mt-6 flex items-center justify-center gap-3">
+                <span class="w-16 h-px bg-gradient-to-r from-transparent to-gold/50"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gold/80" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                </svg>
+                <span class="w-16 h-px bg-gradient-to-l from-transparent to-gold/50"></span>
+            </div>
+        </header>
+
+        <!-- Glowing Vertical Constellation Timeline Wrapper -->
+        <div class="relative">
+            <!-- Vertical Line (Left on mobile, centered/left subtle guide on desktop) -->
+            <div class="timeline-line absolute left-4 md:left-7 top-0 bottom-0 w-[2px]" aria-hidden="true"></div>
+
+            <div class="space-y-20 sm:space-y-28">
+
+                <!-- ==============================================================
+                     CHAPTER I — "From July Until Now"
+                     ============================================================== -->
+                <article id="chapter-1" class="relative pl-12 md:pl-20 reveal">
+                    <!-- Constellation Node -->
+                    <div class="absolute left-[9px] md:left-[21px] top-8 w-4 h-4 rounded-full bg-gold border-4 border-velvet shadow-[0_0_18px_rgba(230,198,130,0.85)]" aria-hidden="true"></div>
+
+                    <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 overflow-hidden">
+                        <!-- Subtle corner tulip -->
+                        <svg class="absolute -bottom-4 -right-4 w-28 sm:w-36 opacity-20 pointer-events-none" viewBox="0 0 180 180" fill="none">
+                            <path d="M90 180 C86 140, 82 110, 82 82" stroke="#E6C682" stroke-width="1.3"/>
+                            <path d="M82 82 C62 72, 54 50, 62 30 C74 42, 78 52, 82 62 C86 52, 90 42, 102 30 C110 50, 102 72, 82 82Z" fill="#C8A6F5" fill-opacity="0.45" stroke="#E6C682" stroke-width="1"/>
+                        </svg>
+
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-lavender/20 border border-lilac/30 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-lilac font-medium">
+                                Chapter I &middot; The Funny &amp; Sweet Memories
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-2xl sm:text-4xl text-gold-gradient mb-6">
+                            From July Until Now
+                        </h3>
+
+                        <div class="letter-prose relative z-10">
+                            <p class="font-serif italic text-2xl sm:text-3xl text-champagne mb-4">Hi, my wife.</p>
+                            <p>Before the year ends, I just wanted to take a moment to write you one last letter. A lot happened in 2026, both good and scary<br>
+                            And I can&rsquo;t start a new year without telling you how grateful I am for you. Even if it&rsquo;s only through a screen, we&rsquo;ve already made so many memories from July until now, and we&rsquo;ll make even more in 2027.<br>
+                            There are so many I can&rsquo;t even remember them all one by one, because you know how my memory is.<br>
+                            From the 9 pieces of pizza with surprises inside where I laugh so hard that my stomach is hurting from it &hellip;. to so much more.<br>
+                            I still laugh so hard at the words you say so firmly, and I just keep repeating them and laughing even when your voice starts to sound a little annoyed, because it&rsquo;s all so cute.</p>
+
+                            <p>Anddddddddd!!<br>
+                            How you kept talking about Cess&rsquo;s snoring, and then the first time I heard you snore, I was so shocked. When you woke up and I told you about it, you kept denying it and said it wasn&rsquo;t you because you don&rsquo;t snore. You even asked your mom and kept telling me it was only because you were sick.<br>
+                            I heard you snore a few more times after that&hellip; sometimes soft and low, sometimes loud enough to surprise me, and I&rsquo;d just think,<br>
+                            <span class="font-serif italic text-xl sm:text-2xl text-lilac block my-2">How can someone this pretty, with such a nice voice, snore like that?</span>
+                            Just kidding, baby. I know you&rsquo;ll get annoyed when you read this.</p>
+
+                            <p>So much has happened in just five months. Now that the year is ending.. or maybe it&rsquo;s already over by the time you read this.<br>
+                            I know we&rsquo;ll still make so many more memories, funny ones and everything in between.<br>
+                            It feels so nice to think about it, right?<br>
+                            How someone who used to be a stranger became someone so important in my life. Thank you for coming into my life. I didn&rsquo;t expect it at all, but this became the most memorable year I&rsquo;ve ever gone through.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ==============================================================
+                     CHAPTER II — "My One Wish This Year"
+                     ============================================================== -->
+                <article id="chapter-2" class="relative pl-12 md:pl-20 reveal">
+                    <!-- Constellation Node -->
+                    <div class="absolute left-[9px] md:left-[21px] top-8 w-4 h-4 rounded-full bg-rose border-4 border-velvet shadow-[0_0_18px_rgba(232,165,196,0.85)]" aria-hidden="true"></div>
+
+                    <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 overflow-hidden">
+                        <!-- Glowing Candle / Heart Accent -->
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full bg-rose/15 border border-rose/30 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-rose font-medium mb-3">
+                                    Chapter II &middot; The Hard Moments &amp; Relief
+                                </span>
+                                <h3 class="font-display text-2xl sm:text-4xl text-gold-gradient">
+                                    My One Wish This Year
+                                </h3>
+                            </div>
+                            <div class="candle-glow shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-gold/25 to-rose/20 border border-gold/40 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="letter-prose relative z-10">
+                            <p>I&rsquo;ll admit we also had hard moments in these five months<br>
+                            Little misunderstandings that turned into sulking and not talking to each other.<br>
+                            There were also times when one of us got sick, and I know how hard that is when all we really want in those moments is to take care of each other. I get so scared whenever you get sick, especially when I hear the word hospital. I really don&rsquo;t like that word.<br>
+                            And then one time, you suddenly told me you went for a checkup and the doctor said it was either an operation or nothing. I got so scared.. it felt like something stabbed me in the chest. I know you don&rsquo;t like seeing me cry, but I can&rsquo;t stop it. I can&rsquo;t control my feelings, and I can&rsquo;t hold my tears back.</p>
+
+                            <p>Do you remember when I told you that I already used up my wish this year?<br>
+                            Yes, that&rsquo;s true, and I already told you why.<br>
+                            Do you know how worried and scared I was when you told me about that operation?<br>
+                            That&rsquo;s why I didn&rsquo;t ask for updates or if the results were out yet. You even got upset and told me I forgot, but how could I forget when it never even left my mind?<br>
+                            I just didn&rsquo;t ask because I knew I would get sad again and wouldn&rsquo;t be able to stop myself from crying. Every time I remember that, tears just fall from my eyes. I kept thinking about all the what-ifs.</p>
+
+                            <p>What if an operation actually happened and I knew I wasn&rsquo;t there with you<br>
+                            How many hours or days would I not be able to talk to you?<br>
+                            I didn&rsquo;t know, and just thinking about it was already too much for me.<br>
+                            I wanted my voice to be the first thing you heard when you woke up, because I know you would look for it.<br>
+                            I even asked myself why I kept thinking about those things when I shouldn&rsquo;t, but I couldn&rsquo;t stop because I was so scared.<br>
+                            There were so many things in my head back then, so I just kept praying and wishing that even just this one wish would come true.<br>
+                            I have a lot of wishes for myself, but that time, I only had one, and it was for you.<br>
+                            I even told myself that if only this one wish comes true and none of my other wishes do, I&rsquo;d still be really, really happy and I would be really, really grateful. I can just keep wishing for my other wishes over and over anyway, so it&rsquo;s okay.<br>
+                            And when you finally told me the results, I cried not because of anything else, just because I was so happy.<br>
+                            I don&rsquo;t want something like that to happen again, because I really wouldn&rsquo;t know what to do.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ==============================================================
+                     CHAPTER III — "Magkabilang Mundo"
+                     ============================================================== -->
+                <article id="chapter-3" class="relative pl-12 md:pl-20 reveal">
+                    <!-- Constellation Node -->
+                    <div class="absolute left-[9px] md:left-[21px] top-8 w-4 h-4 rounded-full bg-lilac border-4 border-velvet shadow-[0_0_18px_rgba(200,166,245,0.9)]" aria-hidden="true"></div>
+
+                    <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 overflow-hidden">
+                        <span class="inline-block px-3 py-1 rounded-full bg-lavender/20 border border-lilac/35 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-lilac font-medium mb-3">
+                            Chapter III &middot; 7 Hours Apart
+                        </span>
+                        <h3 class="font-display text-2xl sm:text-4xl text-gold-gradient mb-7">
+                            Magkabilang Mundo
+                        </h3>
+
+                        <!-- Glowing Visual Music-Player Quote Card -->
+                        <div class="mb-8 rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-midnight/85 via-plum/70 to-midnight/85 border border-gold/30 shadow-[inset_0_0_40px_rgba(155,114,207,0.18)]">
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-lavender to-gold/80 flex items-center justify-center shadow-md">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-midnight" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-display text-sm sm:text-base text-champagne tracking-wide">Magkabilang Mundo</p>
+                                        <p class="text-[11px] text-lilac/75 tracking-wider uppercase">Now playing in my heart</p>
+                                    </div>
+                                </div>
+                                <!-- Visual Equalizer Bars -->
+                                <div class="flex items-end gap-1 h-8" aria-hidden="true">
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                </div>
+                            </div>
+
+                            <blockquote class="font-serif italic text-xl sm:text-2xl md:text-[1.65rem] text-gold-gradient leading-relaxed text-center py-2">
+                                &ldquo;Dito ay umaga at d&rsquo;yan ay gabi<br>
+                                Ang oras natin ay magkasalungat<br>
+                                Aking hapunan ay &rsquo;yong umagahan&rdquo;
+                            </blockquote>
+                            <div class="mt-4 h-1 w-full rounded-full bg-ivory/10 overflow-hidden">
+                                <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-lavender via-gold to-rose"></div>
+                            </div>
+                        </div>
+
+                        <div class="letter-prose relative z-10">
+                            <p>Here it is morning, while there it is night. Our time zones are completely opposite. My dinner is your breakfast. Actually it was your lunch, but still it&rsquo;s too much.<br>
+                            I remember this song about us, with our time zones.<br>
+                            When it&rsquo;s time for me to wake up, it&rsquo;s time for you to sleep. And by the time you wake up, it will be afternoon here and it&rsquo;s like my day is almost finished, while yours is just starting. We live in two different countries that feel like two different worlds. But no matter what happens, someday, I will finally be with you.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ==============================================================
+                     CHAPTER IV — "When the Clock Strikes 12:00 AM"
+                     ============================================================== -->
+                <article id="chapter-4" class="relative pl-12 md:pl-20 reveal">
+                    <!-- Constellation Node -->
+                    <div class="absolute left-[9px] md:left-[21px] top-8 w-4 h-4 rounded-full bg-gold border-4 border-velvet shadow-[0_0_20px_rgba(230,198,130,0.95)]" aria-hidden="true"></div>
+
+                    <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 overflow-hidden">
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/35 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-gold font-medium mb-3">
+                            Chapter IV &middot; Into 2027 With You
+                        </span>
+                        <h3 class="font-display text-2xl sm:text-4xl text-gold-gradient mb-5">
+                            When the Clock Strikes 12:00 AM
+                        </h3>
+
+                        <!-- Dramatic Glowing Golden Midnight Divider -->
+                        <div class="my-6 flex items-center gap-4">
+                            <span class="flex-1 h-px bg-gradient-to-r from-transparent via-gold/60 to-gold"></span>
+                            <span class="font-display text-xs sm:text-sm tracking-[0.25em] text-champagne px-3 py-1 rounded-full border border-gold/40 bg-gold/10 shadow-[0_0_20px_rgba(230,198,130,0.28)]">
+                                12:00 AM &middot; 2027
+                            </span>
+                            <span class="flex-1 h-px bg-gradient-to-l from-transparent via-gold/60 to-gold"></span>
+                        </div>
+
+                        <div class="letter-prose relative z-10">
+                            <p>In the months ahead, you&rsquo;re still the one I want to make new memories with. I&rsquo;m also sorry for the days when I&rsquo;m so hard to understand, yet you still choose to stay and be patient with my attitude.<br>
+                            And if I could have one wish before this year ends, it would be for us to always stay together, choosing and understanding each other through everything. We both still don&rsquo;t know what 2027 will bring for us, or what challenges may come again, but I hope we&rsquo;ll always remember why we chose each other. May we never run out of reasons to love each other through every season of our life. And I just want you to know how thankful I am that you came into my life, and for making it full of sunshine.<br>
+                            And my wife, when the clock strikes 12:00 AM and 2027 starts, I want you to know one thing: &ldquo;I love you.&rdquo; I&rsquo;m always here, and I&rsquo;ll never leave your side. Let&rsquo;s leave every bad thing that happened to us in 2026 behind, change it, and make new memories&mdash;while never forgetting to bring all the good ones with us.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ==============================================================
+                     CHAPTER V — "I'm Sorry, and Thank You"
+                     ============================================================== -->
+                <article id="chapter-5" class="relative pl-12 md:pl-20 reveal">
+                    <!-- Constellation Node -->
+                    <div class="absolute left-[9px] md:left-[21px] top-8 w-4 h-4 rounded-full bg-lilac border-4 border-velvet shadow-[0_0_18px_rgba(200,166,245,0.9)]" aria-hidden="true"></div>
+
+                    <div class="mb-6">
+                        <span class="inline-block px-3 py-1 rounded-full bg-lavender/20 border border-lilac/35 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-lilac font-medium mb-3">
+                            Chapter V &middot; From My Heart
+                        </span>
+                        <h3 class="font-display text-2xl sm:text-4xl text-gold-gradient">
+                            I&rsquo;m Sorry, and Thank You
+                        </h3>
+                    </div>
+
+                    <!-- Side-by-Side Glowing Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- I'm Sorry Card -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-5">
+                                    <span class="w-9 h-9 rounded-full bg-rose/15 border border-rose/35 flex items-center justify-center text-rose">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                        </svg>
+                                    </span>
+                                    <h4 class="font-display text-xl sm:text-2xl text-rose tracking-wide">I&rsquo;m Sorry</h4>
+                                </div>
+                                <div class="letter-prose">
+                                    <p>I just want to say sorry.<br>
+                                    Sorry for not telling you or showing how I feel properly. Instead of opening up to you, I sometimes keep it to myself, say it&rsquo;s nothing, and end up making you feel bad.<br>
+                                    I&rsquo;m also really sorry for the times when I hurt your feelings.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thank You Card -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-5">
+                                    <span class="w-9 h-9 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                                        </svg>
+                                    </span>
+                                    <h4 class="font-display text-xl sm:text-2xl text-gold tracking-wide">Thank You</h4>
+                                </div>
+                                <div class="letter-prose">
+                                    <p>Again, thank you for coming into my life and becoming a part of it.<br>
+                                    Thank you for treating me so well.<br>
+                                    Thank you for being my home and my comfort.<br>
+                                    Thank you for always being by my side.<br>
+                                    Thank you for always understanding me and for staying.<br>
+                                    Thank you for all the love you give me and for all the beautiful memories we share.<br>
+                                    And thank you for making the second half of my 2026 extra special.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- ======================================================================
+             3. GRAND FINALE — "Release a Wish Lantern & Welcome 2027"
+             ====================================================================== -->
+        <section id="finale" class="mt-24 sm:mt-32 text-center reveal">
+            <div class="glass-card rounded-[2rem] p-8 sm:p-14 md:p-16 relative overflow-hidden">
+                <!-- Ambient tulip accents -->
+                <svg class="absolute -bottom-6 -left-6 w-32 sm:w-44 opacity-25 pointer-events-none" viewBox="0 0 200 220" fill="none">
+                    <path d="M90 220 C84 170, 74 130, 68 95" stroke="#C8A6F5" stroke-width="1.5"/>
+                    <path d="M68 95 C44 84, 36 58, 46 34 C58 46, 63 56, 68 68 C73 56, 78 46, 90 34 C100 58, 92 84, 68 95Z" fill="#C8A6F5" fill-opacity="0.35" stroke="#E6C682" stroke-width="1"/>
+                </svg>
+                <svg class="absolute -bottom-6 -right-6 w-32 sm:w-44 opacity-25 pointer-events-none scale-x-[-1]" viewBox="0 0 200 220" fill="none">
+                    <path d="M90 220 C84 170, 74 130, 68 95" stroke="#C8A6F5" stroke-width="1.5"/>
+                    <path d="M68 95 C44 84, 36 58, 46 34 C58 46, 63 56, 68 68 C73 56, 78 46, 90 34 C100 58, 92 84, 68 95Z" fill="#E8A5C4" fill-opacity="0.3" stroke="#E6C682" stroke-width="1"/>
+                </svg>
+
+                <p class="uppercase text-[11px] tracking-[0.28em] text-gold/80 mb-5">Forever &amp; Always</p>
+
+                <!-- Closing Sign-off in Large Romantic Calligraphy -->
+                <h3 class="font-script text-4xl sm:text-6xl md:text-7xl text-gold-gradient leading-snug mb-2">
+                    Still Merry Christmas,<br class="sm:hidden"> and Happy New Year, baby.
+                </h3>
+                <p class="font-script text-5xl sm:text-7xl text-lilac drop-shadow-[0_0_24px_rgba(200,166,245,0.45)] mb-10">
+                    I love you.
+                </p>
+
+                <!-- Two Interactive Romantic Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
+                    <button id="lantern-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-plum/90 hover:bg-lavender/35 border border-lilac/45 text-ivory font-display text-xs uppercase tracking-[0.18em] shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 2h6l2 5v9l-3 4h-4l-3-4V7l2-5zm1 20h4v2h-4v-2z"/>
+                        </svg>
+                        <span>Release a Wish Lantern</span>
+                    </button>
+
+                    <button id="fireworks-btn" type="button" class="cta-glow w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-display text-xs font-semibold uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                        </svg>
+                        <span>Welcome 2027 Fireworks</span>
+                    </button>
+                </div>
+
+                <!-- Glowing Midnight Badge Revealed on Fireworks -->
+                <div id="midnight-badge" class="midnight-badge mt-8 inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-gold/15 border border-gold/50 text-champagne font-display text-xs sm:text-sm tracking-[0.16em] uppercase shadow-[0_0_30px_rgba(230,198,130,0.35)]">
+                    <span>✦</span>
+                    <span>Happy New Year 2027, My Wife</span>
+                    <span>✦</span>
+                </div>
+
+                <p class="mt-8 text-xs text-ivory/50 tracking-widest uppercase">
+                    Stephanie &hearts; Estelle &middot; July 22, 2026 &mdash; Forever
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* --------------------------------------------------------------------------
+           1. Live Dual Time-Zone Ticking Clocks
+              - Philippines (My Side): UTC+8 (Asia/Manila)
+              - Your Side (−7 Hours): Exactly 7 hours behind Philippines time
+           -------------------------------------------------------------------------- */
+        const clockPH = document.getElementById('clock-ph');
+        const clockEstelle = document.getElementById('clock-estelle');
+
+        function formatTime(date) {
+            return date.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+        }
+
+        function updateClocks() {
+            const now = new Date();
+            // Convert current UTC time to PH (UTC+8) and Estelle (−7h from PH = UTC+1)
+            const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+            const phDate = new Date(utcMs + 8 * 3600000);
+            const estelleDate = new Date(utcMs + 1 * 3600000);
+
+            if (clockPH) clockPH.textContent = formatTime(phDate);
+            if (clockEstelle) clockEstelle.textContent = formatTime(estelleDate);
+        }
+
+        updateClocks();
+        setInterval(updateClocks, 1000);
+
+        /* --------------------------------------------------------------------------
+           2. Ambient HTML5 Canvas: Constellations, Glowing Purple Tulip Petals & Stardust
+           -------------------------------------------------------------------------- */
+        const ambientCanvas = document.getElementById('ambient-canvas');
+        const aCtx = ambientCanvas.getContext('2d');
+
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+
+        let stars = [];
+        let petals = [];
+        let sparkles = [];
+        let fxActive = false;
+
+        function resizeCanvases() {
+            const dpr = window.devicePixelRatio || 1;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            ambientCanvas.width = w * dpr;
+            ambientCanvas.height = h * dpr;
+            ambientCanvas.style.width = w + 'px';
+            ambientCanvas.style.height = h + 'px';
+            aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            fxCanvas.width = w * dpr;
+            fxCanvas.height = h * dpr;
+            fxCanvas.style.width = w + 'px';
+            fxCanvas.style.height = h + 'px';
+            fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            initAmbient(w, h);
+        }
+
+        function initAmbient(w, h) {
+            const starCount = Math.min(Math.floor((w * h) / 14000), 85);
+            stars = [];
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.12,
+                    vy: (Math.random() - 0.5) * 0.12,
+                    r: Math.random() * 1.8 + 0.5,
+                    alpha: Math.random() * 0.7 + 0.25,
+                    twinkleSpeed: Math.random() * 0.02 + 0.006,
+                    phase: Math.random() * Math.PI * 2,
+                    gold: Math.random() > 0.45
+                });
+            }
+
+            const petalCount = Math.min(Math.floor(w / 90), 16);
+            petals = [];
+            for (let i = 0; i < petalCount; i++) {
+                petals.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    size: Math.random() * 8 + 6,
+                    speedY: Math.random() * 0.45 + 0.2,
+                    speedX: Math.random() * 0.35 - 0.17,
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.014,
+                    alpha: Math.random() * 0.35 + 0.15
+                });
+            }
+        }
+
+        function drawAmbient() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            aCtx.clearRect(0, 0, w, h);
+
+            // Subtle constellation lines between nearby stars
+            for (let i = 0; i < stars.length; i++) {
+                const s1 = stars[i];
+                for (let j = i + 1; j < stars.length; j++) {
+                    const s2 = stars[j];
+                    const dx = s1.x - s2.x;
+                    const dy = s1.y - s2.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 105) {
+                        aCtx.beginPath();
+                        aCtx.moveTo(s1.x, s1.y);
+                        aCtx.lineTo(s2.x, s2.y);
+                        aCtx.strokeStyle = `rgba(200, 166, 245, ${(1 - dist / 105) * 0.14})`;
+                        aCtx.lineWidth = 0.7;
+                        aCtx.stroke();
+                    }
+                }
+            }
+
+            // Twinkling stars & golden stardust
+            for (const s of stars) {
+                s.x += s.vx;
+                s.y += s.vy;
+                s.phase += s.twinkleSpeed;
+                if (s.x < 0) s.x = w;
+                if (s.x > w) s.x = 0;
+                if (s.y < 0) s.y = h;
+                if (s.y > h) s.y = 0;
+
+                const currentAlpha = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+                aCtx.beginPath();
+                aCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                aCtx.fillStyle = s.gold
+                    ? `rgba(245, 228, 184, ${currentAlpha})`
+                    : `rgba(200, 166, 245, ${currentAlpha})`;
+                aCtx.fill();
+            }
+
+            // Drifting glowing purple tulip petals
+            for (const p of petals) {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.rot) * 0.22;
+                p.rot += p.rotSpeed;
+
+                if (p.y > h + 25) {
+                    p.y = -25;
+                    p.x = Math.random() * w;
+                }
+                if (p.x < -25) p.x = w + 25;
+                if (p.x > w + 25) p.x = -25;
+
+                aCtx.save();
+                aCtx.translate(p.x, p.y);
+                aCtx.rotate(p.rot);
+                aCtx.beginPath();
+                aCtx.moveTo(0, -p.size);
+                aCtx.bezierCurveTo(p.size * 0.9, -p.size * 0.3, p.size * 0.65, p.size * 0.9, 0, p.size);
+                aCtx.bezierCurveTo(-p.size * 0.65, p.size * 0.9, -p.size * 0.9, -p.size * 0.3, 0, -p.size);
+                const grad = aCtx.createLinearGradient(0, -p.size, 0, p.size);
+                grad.addColorStop(0, `rgba(232, 165, 196, ${p.alpha})`);
+                grad.addColorStop(1, `rgba(155, 114, 207, ${p.alpha * 0.6})`);
+                aCtx.fillStyle = grad;
+                aCtx.fill();
+                aCtx.restore();
+            }
+
+            requestAnimationFrame(drawAmbient);
+        }
+
+        /* --------------------------------------------------------------------------
+           3. Fireworks & Champagne Sparkle Bursts
+           -------------------------------------------------------------------------- */
+        function createBurst(cx, cy, count = 55, power = 4.6) {
+            const palette = [
+                '230, 198, 130', // Champagne Gold
+                '245, 228, 184', // Soft Gold
+                '200, 166, 245', // Soft Lilac
+                '155, 114, 207', // Deep Lavender
+                '232, 165, 196'  // Romantic Rose
+            ];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+                const speed = Math.random() * power + 1.2;
+                sparkles.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - Math.random() * 0.9,
+                    size: Math.random() * 3 + 1.3,
+                    alpha: 1,
+                    decay: Math.random() * 0.013 + 0.008,
+                    gravity: 0.048,
+                    rgb: palette[Math.floor(Math.random() * palette.length)]
+                });
+            }
+            if (!fxActive) {
+                fxActive = true;
+                renderFx();
+            }
+        }
+
+        function renderFx() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            fxCtx.clearRect(0, 0, w, h);
+
+            for (let i = sparkles.length - 1; i >= 0; i--) {
+                const s = sparkles[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += s.gravity;
+                s.vx *= 0.985;
+                s.alpha -= s.decay;
+
+                if (s.alpha <= 0) {
+                    sparkles.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.beginPath();
+                fxCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                fxCtx.fillStyle = `rgba(${s.rgb}, ${s.alpha})`;
+                fxCtx.shadowColor = `rgba(${s.rgb}, ${s.alpha})`;
+                fxCtx.shadowBlur = 10;
+                fxCtx.fill();
+            }
+            fxCtx.shadowBlur = 0;
+
+            if (sparkles.length > 0) {
+                requestAnimationFrame(renderFx);
+            } else {
+                fxActive = false;
+            }
+        }
+
+        function launchFireworksShow() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            createBurst(w * 0.5, h * 0.34, 65, 5.4);
+            setTimeout(() => createBurst(w * 0.24, h * 0.4, 48, 4.5), 280);
+            setTimeout(() => createBurst(w * 0.76, h * 0.36, 48, 4.5), 540);
+            setTimeout(() => createBurst(w * 0.38, h * 0.25, 44, 4.2), 860);
+            setTimeout(() => createBurst(w * 0.64, h * 0.28, 44, 4.2), 1150);
+
+            const badge = document.getElementById('midnight-badge');
+            if (badge) badge.classList.add('show');
+        }
+
+        /* --------------------------------------------------------------------------
+           4. Release a Wish Lantern
+           -------------------------------------------------------------------------- */
+        const wishes = [
+            "Always together",
+            "Someday, no more screen",
+            "Happy 2027, my wife",
+            "My home, my comfort",
+            "Forever & always"
+        ];
+        let wishIdx = 0;
+        const lanternLayer = document.getElementById('lantern-layer');
+
+        function releaseLantern() {
+            const el = document.createElement('div');
+            el.className = 'wish-lantern';
+            const leftPct = 12 + Math.random() * 72;
+            const duration = 8 + Math.random() * 3.5;
+            el.style.left = leftPct + '%';
+            el.style.animationDuration = duration + 's';
+
+            const text = wishes[wishIdx % wishes.length];
+            wishIdx++;
+
+            el.innerHTML = `
+                <div class="relative w-12 h-16 sm:w-14 sm:h-18 rounded-t-2xl rounded-b-lg bg-gradient-to-b from-champagne via-gold/90 to-lavender/80 border border-champagne/70 shadow-[0_0_28px_rgba(230,198,130,0.85),0_0_48px_rgba(200,166,245,0.5)] flex items-center justify-center">
+                    <div class="w-4 h-6 rounded-full bg-white/70 blur-[2px]"></div>
+                </div>
+                <span class="mt-2 px-2.5 py-0.5 rounded-full bg-velvet/80 border border-gold/30 text-[10px] sm:text-[11px] font-serif italic text-champagne whitespace-nowrap shadow-md">
+                    ${text}
+                </span>
+            `;
+
+            lanternLayer.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000 + 200);
+        }
+
+        /* --------------------------------------------------------------------------
+           5. Interactions, Curtain Opening, Menu & Scroll Reveal
+           -------------------------------------------------------------------------- */
+        const heroCurtain = document.getElementById('hero-curtain');
+        const enterBtn = document.getElementById('enter-btn');
+        const floatingControls = document.getElementById('floating-controls');
+        const chapterMenuBtn = document.getElementById('chapter-menu-btn');
+        const chapterMenu = document.getElementById('chapter-menu');
+
+        enterBtn.addEventListener('click', () => {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            createBurst(w * 0.5, h * 0.5, 55, 5);
+            heroCurtain.classList.add('curtain-open');
+            floatingControls.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                releaseLantern();
+            }, 600);
+        });
+
+        chapterMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            chapterMenu.classList.toggle('open');
+        });
+
+        document.addEventListener('click', () => {
+            chapterMenu.classList.remove('open');
+        });
+
+        document.querySelectorAll('.chapter-link').forEach(link => {
+            link.addEventListener('click', () => {
+                chapterMenu.classList.remove('open');
+            });
+        });
+
+        document.getElementById('top-fx-btn').addEventListener('click', () => {
+            releaseLantern();
+            createBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 45, 4.5);
+        });
+
+        document.getElementById('lantern-btn').addEventListener('click', () => {
+            releaseLantern();
+            setTimeout(releaseLantern, 450);
+        });
+
+        document.getElementById('fireworks-btn').addEventListener('click', launchFireworksShow);
+
+        // Intersection Observer for smooth chapter reveals
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Start ambient animation on load
+        window.addEventListener('resize', resizeCanvases);
+        window.onload = function () {
+            resizeCanvases();
+            drawAmbient();
+        };
+    </script>
+</body>
+</html>
